@@ -1,6 +1,7 @@
 
 from django.contrib import admin
 from django.urls import path, include
+from django.http import HttpResponse
 
 
 urlpatterns = [
@@ -24,5 +25,10 @@ urlpatterns = [
     include("accounts.admin_urls"),
     ),
 
+    path(
+    "health/",
+    lambda request: HttpResponse("OK", status=200),
+    name="health-check",
+    ),
 
 ]
