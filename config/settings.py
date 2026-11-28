@@ -204,7 +204,6 @@ STORAGES = {
 # DEFAULT PRIMARY KEY
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
-
 # Session security
 
 SESSION_COOKIE_HTTPONLY = True
