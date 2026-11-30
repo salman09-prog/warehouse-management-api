@@ -286,10 +286,12 @@ class LoadPalletView(APIView):
             )
 
         except WarehouseOperationError as exc:
-
             return Response(
-                {"detail": str(exc)},
-                status=status.HTTP_400_BAD_REQUEST,
+                {
+                    "detail": exc.detail,
+                    "code": exc.code
+                },
+                status=exc.status_code
             )
 
         return Response(
@@ -328,10 +330,12 @@ class UnloadPalletView(APIView):
             )
 
         except WarehouseOperationError as exc:
-
             return Response(
-                {"detail": str(exc)},
-                status=status.HTTP_400_BAD_REQUEST,
+                {
+                    "detail": exc.detail,
+                    "code": exc.code,
+                },
+                status=exc.status_code
             )
 
         return Response(
